@@ -1,0 +1,668 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safar Egypt — Local Tours &amp; Reservations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6B46',
+        'on-success': '#FFFFFF',
+        'warning': '#A15C07',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#87BBCE',
+        'light-secondary': '#974818',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FC9761',
+        'light-on-secondary-container': '#742E00',
+        'light-tertiary': '#482700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#623D13',
+        'light-on-tertiary-container': '#DDA975',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#F9F9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F5',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#9ACEE1',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#87BBCE',
+        'dark-secondary': '#FFB692',
+        'dark-on-secondary': '#552000',
+        'dark-secondary-container': '#793101',
+        'dark-on-secondary-container': '#FF9C69',
+        'dark-tertiary': '#F3BC87',
+        'dark-on-tertiary': '#492901',
+        'dark-tertiary-container': '#623D13',
+        'dark-on-tertiary-container': '#DDA975',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#306576',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Safar Egypt</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#tours" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Tours</a>
+          <a href="#destinations" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Destinations</a>
+          <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How it works</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#tours" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Manage booking</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+          <div class="relative rounded-lg overflow-hidden border border-light-outline-variant bg-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3CHvHFAA0aD7r1TJQzAU4JgfUvhHjYNwaB5TIOuFbYAillH5lyzGtdQCOqvIsB__elxUSxudGGYAcO38vccvnSdWATaz_0vRg3byPRrinTA501Ju9jBpzrjEy3I0-guJ-SURlTxwq2BtzmIjPVe9GmjnSGOLqpD35eT1WxXgNzwGEF92NWqMGyY8zmqDEV29BzDMgbsy9krrAM4jP18PVR98KWhVEVv8k-zL93VxReycSzYyAPHVbfNZWzA" alt="Traditional white-sailed wooden felucca gliding on the Nile River in Aswan at sunrise" class="w-full h-[380px] md:h-[440px] object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-light-primary/95 via-light-primary/80 to-light-primary/35 flex items-center">
+              <div class="p-gutter-lg md:p-section max-w-2xl flex flex-col gap-gutter-md">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">Book local Egypt tours with trusted guides</h1>
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-surface-variant max-w-prose text-pretty">Day trips to Giza and Luxor, small-ship Nile cruises, and overnight desert camps with clear pricing and free 24-hour cancellation.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search Bar Card -->
+          <form id="tour-search-form" class="mt-gutter-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+              <div class="md:col-span-5">
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Where in Egypt?</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none">location_on</span>
+                    <input id="search-destination" type="text" placeholder="Cairo, Luxor, Aswan, White Desert, or Siwa" class="w-full pl-10 pr-gutter-md py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                </label>
+              </div>
+
+              <div class="md:col-span-3">
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Tour date</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none">calendar_today</span>
+                    <input id="search-date" type="date" value="2026-12-10" class="w-full pl-10 pr-gutter-md py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                </label>
+              </div>
+
+              <div class="md:col-span-2">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Travelers</span>
+                  <select id="search-guests" class="w-full px-gutter-md py-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="1">1 guest</option>
+                    <option value="2" selected>2 guests</option>
+                    <option value="4">4 guests</option>
+                    <option value="6">6+ guests</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="md:col-span-2">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                  <span data-design-text-token="label-lg">Search tours</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tours Catalog Section -->
+      <section id="tours" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Curated local tours</h2>
+            <p id="results-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Showing 6 verified tours across Egypt</p>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div role="group" aria-label="Filter tours by category" class="flex flex-wrap items-center gap-gutter-sm">
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="all" aria-pressed="true" type="button" class="filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All tours</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="day-trip" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Day trips</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="nile-cruise" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Nile cruises</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="desert-safari" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Desert safaris</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="multi-day" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Multi-day</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tour Grid -->
+        <div id="tours-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Tour 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="day-trip" data-location="cairo giza saqqara pyramids" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPFpm_618c0-r-inItlzGd5WxppkFbL2FTC6IOXAHFDD7i-DOHgmmN-Og6Iq5X-zP7LSO5g-uqpyQYQAfd-v-DxAGjwyPYNMi78RRHukFAJaexzmDq_6GBZzajjdfZupjrGOnhp_mMAsd29fZBybOmAjAES-AG_m_JADy3Ohyx7jHQWBGUiI0uUOvXY94CnPwnJWbTwiGYSfQ2gokaT2R03Qr09q8OP6QB5fAZWpUIUsJ7LjkwWnyS689IFe4" alt="Great Pyramids of Giza in warm morning light" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Giza &amp; Saqqara • 5 hours</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Giza &amp; Saqqara Sunrise</h3>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.9</span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Private hotel pickup at 7:00 AM with a licensed Egyptologist before midday tour buses arrive.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$65</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"> / person</span>
+                </div>
+                <button type="button" data-tour-title="Giza &amp; Saqqara Sunrise" data-tour-price="65" class="reserve-btn inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reserve spot</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="nile-cruise" data-location="aswan luxor nile dahabiya edfu kom ombo" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCttvhp6P5kJ7Ht3U5vFJWHSnn9w_dGHMEM9U7p9jBfNVWCDcfovggpXol-71c1jgi_rSFspmpPzfben5z090CYtRXx9z5YxDkCjXdEublietkjeYTjlIF6Y23HbyrYTeYPpnhJfSxQxN4ux45AHQ3uifYDROc2C1xRkr3c3pR74UFwc9Jlj2L7v21uEXu4XPN8urq1A4Nffrg2DQWRjkXJ4-sVVtYjtoq5NnMBTxjpbczjMxLFcLA8eY-WW3w" alt="Traditional wooden Dahabiya sailboat moored on the Nile" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Aswan to Luxor • 4 days</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">3-Night Dahabiya Cruise</h3>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.9</span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Small 8-cabin sailboat stopping at Kom Ombo, Edfu Temple, and quiet Nile islands with all meals.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$480</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"> / person</span>
+                </div>
+                <button type="button" data-tour-title="3-Night Dahabiya Cruise" data-tour-price="480" class="reserve-btn inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reserve spot</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="desert-safari" data-location="white desert bahariya oasis camp safari" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRHMD9-SNXEFDtR_8seJiQMEn06EUzyPmMjxQzWBPIK6W98Hj0ev1WrAjfk3Bl7Uxacs4Haez_5nJ5hpEPdcPBcyrn8lNhhTaOgXespiuGss-LTT7uT3CC7L63yrs1oL6A991rmiR3srUjaIryir6vOJuf1X1fO2LXBAJJABt6fTkCT2UYgO2Uj1tARH9J3v2YliJcy38inhidYM0o2FjFVnRj4RvMFDFIUU0wDQvKDEKbi97Zc52Y1c63kw" alt="White chalk rock formations in Egypt&#39;s White Desert" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Bahariya Oasis • 2 days</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">White Desert 4x4 Camp</h3>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.8</span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Includes Cairo transfer, Crystal Mountain stop, Bedouin dinner by the fire, and stargazing tents.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$195</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"> / person</span>
+                </div>
+                <button type="button" data-tour-title="White Desert 4x4 Camp" data-tour-price="195" class="reserve-btn inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reserve spot</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="day-trip" data-location="luxor karnak valley of kings temple" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC19En2Ow9C8VDD9PqPDBvOoeAbR9WD6Zjg8WdriHwcZPu3nG0mB4EzGyzqiamywWPauBUcRxj0rb0bH0Oe6hdIDJvs0DIKb72IYYFikB9dq2H5OL15KaNsgNGM0xgH-Jbd39U0Zr3y8nDHqxCtVMSibiacc2ZH0gxPpT6BY3ySsLoa9XiKPNBcfqNsgQoxI-eG39sHRbzwQ3h5mAcABzVx_Nc-V3Aw2YN4YTfSsAAllfkpc8N9elcH2Gqkww" alt="Ancient sandstone columns at Karnak Temple in Luxor" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Luxor • 6 hours</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Karnak &amp; Valley of Kings</h3>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.9</span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Explore East and West Bank highlights in one air-conditioned vehicle with a Nile ferry crossing.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$78</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"> / person</span>
+                </div>
+                <button type="button" data-tour-title="Karnak &amp; Valley of Kings" data-tour-price="78" class="reserve-btn inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reserve spot</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="multi-day" data-location="cairo luxor aswan multi day package" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8eZYyE-Jvu8zrvzSR96ILyEBtc3ROa00Nzz-Adzcv18BrjlfwdMMVmmDDe0EMYBAh6T0UJyO3Ew-fBD1T3pCJ9xhoogNEj8lonyDvnH_zFriU3qvzyBami1u8XTe-wfsB4wT9m395Xm1O5vGJAk_GRyzO214B-rVcHFilcrcpeLEzsS9RBnF9tdL9zKbAQsxLGe-wlDpQn_dXnW-JzBfvI2xnDqRgmYOp7QmR2Srx_RO8I_tpzvKP07emRQ" alt="Historic stone alleyway in Islamic Cairo" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Cairo, Luxor &amp; Aswan • 5 days</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">5-Day Classic Egypt</h3>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.8</span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Boutique hotels, sleeper train or domestic flights, and private guided tours across three cities.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$690</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"> / person</span>
+                </div>
+                <button type="button" data-tour-title="5-Day Classic Egypt" data-tour-price="690" class="reserve-btn inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reserve spot</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Tour 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="multi-day" data-location="siwa oasis salt lake desert" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA56y_A5Nmxilhzk8bJPrwssj1Gq8pOfuF7Nyrd1-urC5pYAjQGF_nTE0c21ER6PMEIq6kCYE_6UxDHMbSiTDzZyrPswfZw-stt3Q5vw8MAPIsYgr_J4U6ZwUB4-wMia73hlRtIkRmVx6KwAe9qi-0g205ESftt-W2iAPsa51oW9jUGTyheqkJ-0JKPQh9B5Wk4C17urrtoK0f_ySIT79R5c1wdu8_vpeOZrnvsJP7j_nAmTYjr3SbWEn8" alt="Turquoise salt lake and palm trees in Siwa Oasis" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Siwa Oasis • 3 days</span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Siwa Salt Lakes Tour</h3>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.9</span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Eco-lodge stay, natural hot springs, sandboarding in the Great Sand Sea, and sunset at Fatnas Island.</p>
+              </div>
+              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$310</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"> / person</span>
+                </div>
+                <button type="button" data-tour-title="Siwa Salt Lakes Tour" data-tour-price="310" class="reserve-btn inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Reserve spot</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty Search State (hidden by default) -->
+        <div id="empty-state" class="hidden mt-gutter-xl bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl text-center">
+          <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mb-gutter-xs">No tours match that filter</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mb-gutter-md">Try clearing your destination keyword or switching back to all tours.</p>
+          <button id="reset-filters-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Show all tours</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Destinations Strip -->
+      <section id="destinations" class="bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
+          <div class="mb-gutter-lg">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Browse by region</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <button type="button" data-region="cairo" class="region-btn text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Cairo &amp; Giza</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pyramids, museums &amp; old bazaars</span>
+            </button>
+            <button type="button" data-region="luxor" class="region-btn text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Luxor &amp; Aswan</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Temples, tombs &amp; Nile sailing</span>
+            </button>
+            <button type="button" data-region="desert" class="region-btn text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">Western Desert</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">White Desert camps &amp; Siwa</span>
+            </button>
+            <button type="button" data-region="all" class="region-btn text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg hover:border-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface block">All regions</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">View every curated itinerary</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mb-gutter-lg">Simple reservation, start to finish</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">event_available</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pick your tour and date</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Filter by region or trip length, with clear per-person pricing and no hidden fees.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">verified_user</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Reserve with free cancellation</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Hold your spot in seconds and adjust or cancel up to 24 hours before pickup.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">directions_car</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meet your local guide</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Receive your driver contact and hotel pickup time on WhatsApp and email.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Safar Egypt</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Licensed local tours across Cairo, Luxor, Aswan, and the Western Desert.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Lightweight Quick-Reserve Modal -->
+  <div id="reserve-modal" role="dialog" aria-modal="true" aria-labelledby="modal-tour-title" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Quick reservation</span>
+          <h3 id="modal-tour-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tour name</h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close reservation dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="quick-reserve-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Your name</span>
+          <input type="text" required placeholder="e.g., Nadia Mansour" class="w-full px-gutter-md py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Email or WhatsApp</span>
+          <input type="text" required placeholder="you@example.com" class="w-full px-gutter-md py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <div class="bg-light-surface-container-low rounded p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Estimated total</span>
+          <span id="modal-total" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$130</span>
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Confirm reservation</span>
+        </button>
+      </form>
+
+      <div id="reserve-success" class="hidden bg-light-surface-container-low border border-success rounded p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-success">Request received</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">We have reserved your spot and sent pickup details to your contact.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var activeCategory = 'all';
+      var searchQuery = '';
+
+      var chips = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('.tour-card');
+      var summary = document.getElementById('results-summary');
+      var emptyState = document.getElementById('empty-state');
+      var searchInput = document.getElementById('search-destination');
+      var guestsSelect = document.getElementById('search-guests');
+
+      function applyFilters() {
+        var visibleCount = 0;
+        var q = searchQuery.trim().toLowerCase();
+
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var loc = (card.getAttribute('data-location') || '').toLowerCase();
+          var title = card.querySelector('h3').textContent.toLowerCase();
+
+          var matchesCat = activeCategory === 'all' || cat === activeCategory;
+          var matchesSearch = !q || loc.indexOf(q) !== -1 || title.indexOf(q) !== -1;
+
+          if (matchesCat && matchesSearch) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        summary.textContent = 'Showing ' + visibleCount + (visibleCount === 1 ? ' verified tour' : ' verified tours') + ' across Egypt';
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCategory = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            var isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+              c.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            } else {
+              c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+              c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      document.getElementById('tour-search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        searchQuery = searchInput.value;
+        applyFilters();
+        document.getElementById('tours').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        chips[0].click();
+      });
+
+      document.querySelectorAll('.region-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var region = btn.getAttribute('data-region');
+          searchQuery = region === 'all' ? '' : region;
+          searchInput.value = searchQuery;
+          chips[0].click();
+          document.getElementById('tours').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      var modal = document.getElementById('reserve-modal');
+      var modalTitle = document.getElementById('modal-tour-title');
+      var modalTotal = document.getElementById('modal-total');
+      var reserveForm = document.getElementById('quick-reserve-form');
+      var reserveSuccess = document.getElementById('reserve-success');
+
+      document.querySelectorAll('.reserve-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var title = btn.getAttribute('data-tour-title');
+          var price = parseInt(btn.getAttribute('data-tour-price'), 10) || 0;
+          var guests = parseInt(guestsSelect.value, 10) || 2;
+          modalTitle.textContent = title;
+          modalTotal.textContent = '$' + (price * guests) + ' (' + guests + (guests === 1 ? ' guest)' : ' guests)');
+          reserveForm.classList.remove('hidden');
+          reserveSuccess.classList.add('hidden');
+          modal.classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', function () {
+        modal.classList.add('hidden');
+      });
+
+      reserveForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        reserveForm.classList.add('hidden');
+        reserveSuccess.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
