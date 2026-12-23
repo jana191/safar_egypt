@@ -1,4 +1,5 @@
 const pool = require("../config/db");
+const { calculateTotalPrice } = require("./pricing.service");
 
 async function createBooking(data) {
     const client = await pool.connect();
@@ -42,9 +43,10 @@ async function createBooking(data) {
         const customerId = customerResult.rows[0].id;
 
         // 4. Calculate price from database
-        const totalPrice = (
-            Number(tour.price_per_person) * data.number_of_people
-        ).toFixed(2);
+        const totalPrice = calculateTotalPrice(
+            Number(tour.price_per_person),
+            data.number_of_people
+        );
 
         // 5. Create pending booking
         const bookingResult = await client.query(

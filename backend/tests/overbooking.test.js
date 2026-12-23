@@ -1,41 +1,63 @@
 require("dotenv").config({ quiet: true });
 
 if (process.env.DB_NAME !== "safar_egypt_test") {
-    throw new Error("Tests must run on safar_egypt_test only");
+    throw new Error("Overbooking test must use safar_egypt_test");
 }
 
 const request = require("supertest");
 const app = require("../src/app");
 const pool = require("../src/config/db");
 
-const TOUR_ID = 3;
-const emails = [
-    "concurrent1@example.com",
-    "concurrent2@example.com"
-];
-
 describe("Overbooking Prevention", () => {
-    test("Concurrent bookings cannot exceed available capacity", async () => {
-        const original = await pool.query(
-            "SELECT available_slots FROM Tours WHERE id = $1",
-            [TOUR_ID]
+    let tourId;
+
+    beforeAll(async () => {
+        const database = await pool.query(
+            "SELECT current_database() AS name"
         );
 
-        expect(original.rows).toHaveLength(1);
-        expect(original.rows[0].available_slots).toBe(12);
+        if (database.rows[0].name !== "safar_egypt_test") {
+            throw new Error("Wrong test database");
+        }
 
+        const result = await pool.query(
+            `INSERT INTO Tours (
+                name,
+                duration_nights,
+                duration_days,
+                start_location,
+                end_location,
+                price_per_person,
+                currency_code,
+                total_capacity,
+                available_slots,
+                description
+            )
+            VALUES (
+                'Overbooking Test Tour',
+                2, 3, 'Cairo', 'Cairo',
+                100, 'USD', 12, 12,
+                'Temporary tour for automated testing'
+            )
+            RETURNING id`
+        );
+
+        tourId = result.rows[0].id;
+    });
+
+    test("Concurrent bookings cannot exceed available capacity", async () => {
         const booking1 = {
-            tour_id: TOUR_ID,
+            tour_id: tourId,
             full_name: "Concurrent Customer One",
-            email: emails[0],
+            email: `concurrent1-${tourId}@example.com`,
             phone: "01011111111",
             number_of_people: 8
         };
 
         const booking2 = {
-            tour_id: TOUR_ID,
+            tour_id: tourId,
             full_name: "Concurrent Customer Two",
-            email: emails[1],
+            email: `concurrent2-${tourId}@example.com`,
             phone: "01022222222",
             number_of_people: 8
         };
@@ -53,51 +75,52 @@ describe("Overbooking Prevention", () => {
         ]);
 
         const statuses = responses
-            .map(r => r.statusCode)
+            .map(response => response.statusCode)
             .sort((a, b) => a - b);
 
         expect(statuses).toEqual([201, 409]);
 
         const result = await pool.query(
             "SELECT available_slots FROM Tours WHERE id = $1",
-            [TOUR_ID]
+            [tourId]
         );
 
         expect(result.rows[0].available_slots).toBe(4);
-
     }, 20000);
 
     afterAll(async () => {
-        // Remove only bookings created for this test
-        await pool.query(
-            `DELETE FROM Payments
-             WHERE booking_id IN (
-                SELECT b.id FROM Bookings b
-                JOIN Customers c ON b.customer_id = c.id
-                WHERE c.email = ANY($1)
-             )`,
-            [emails]
-        );
+        try {
+            if (tourId) {
+                await pool.query(
+                    `DELETE FROM Payments
+                     WHERE booking_id IN (
+                         SELECT id FROM Bookings
+                         WHERE tour_id = $1
+                     )`,
+                    [tourId]
+                );
 
-        await pool.query(
-            `DELETE FROM Bookings
-             WHERE customer_id IN (
-                SELECT id FROM Customers
-                WHERE email = ANY($1)
-             )`,
-            [emails]
-        );
+                await pool.query(
+                    "DELETE FROM Bookings WHERE tour_id = $1",
+                    [tourId]
+                );
 
-        await pool.query(
-            "DELETE FROM Customers WHERE email = ANY($1)",
-            [emails]
-        );
+                await pool.query(
+                    "DELETE FROM Tours WHERE id = $1",
+                    [tourId]
+                );
 
-        await pool.query(
-            "UPDATE Tours SET available_slots = 12 WHERE id = $1",
-            [TOUR_ID]
-        );
-
-        await pool.end();
+                await pool.query(
+                    `DELETE FROM Customers
+                     WHERE email = ANY($1)`,
+                    [[
+                        `concurrent1-${tourId}@example.com`,
+                        `concurrent2-${tourId}@example.com`
+                    ]]
+                );
+            }
+        } finally {
+            await pool.end();
+        }
     });
 });
