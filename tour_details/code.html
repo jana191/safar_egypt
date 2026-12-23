@@ -415,10 +415,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       guestsSelect.addEventListener('change', updateTotal);
 
       form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        form.classList.add('hidden');
-        confirmed.classList.remove('hidden');
-      });
+    e.preventDefault();
+
+    var inputs = form.querySelectorAll('input[type="text"]');
+
+    var booking = {
+        departureDate: document.getElementById('booking-date').value,
+        guests: parseInt(guestsSelect.value, 10),
+        fullName: inputs[0].value,
+        contact: inputs[1].value,
+        pricePerPerson: unitPrice,
+        totalPrice: unitPrice * parseInt(guestsSelect.value, 10),
+        currency: 'USD'
+    };
+
+    sessionStorage.setItem(
+        'safarBooking',
+        JSON.stringify(booking)
+    );
+
+    window.location.href = '../booking_checkout/code.html';
+});
     })();
   </script>
 

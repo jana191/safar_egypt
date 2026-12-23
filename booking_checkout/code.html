@@ -354,36 +354,89 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    (function () {
-      var radios = document.querySelectorAll('input[name="payment_method"]');
-      var cardFields = document.getElementById('card-fields');
-      var arrivalNote = document.getElementById('arrival-note');
-      var submitBtnLabel = document.querySelector('#checkout-submit-btn span');
-      var form = document.getElementById('checkout-form');
-      var layout = document.getElementById('checkout-layout');
-      var confirmation = document.getElementById('confirmation-panel');
+(function () {
+  var params = new URLSearchParams(window.location.search);
 
-      radios.forEach(function (radio) {
-        radio.addEventListener('change', function () {
-          if (radio.value === 'arrival') {
-            cardFields.classList.add('hidden');
-            arrivalNote.classList.remove('hidden');
-            submitBtnLabel.textContent = 'Confirm reservation ($960 on arrival)';
-          } else {
-            cardFields.classList.remove('hidden');
-            arrivalNote.classList.add('hidden');
-            submitBtnLabel.textContent = 'Confirm & pay $960';
-          }
-        });
-      });
+  var date = params.get('date') || 'Dec 10, 2026';
+  var guests = Math.max(1, Number(params.get('guests')) || 2);
+  var pricePerGuest = 480;
+  var total = guests * pricePerGuest;
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        layout.classList.add('hidden');
-        confirmation.classList.remove('hidden');
-      });
-    })();
-  </script>
+  var dateElement = document.querySelector(
+    '#checkout-layout aside .border-b span:last-child'
+  );
+
+  var travelerRows = document.querySelectorAll(
+    '#checkout-layout aside .border-b'
+  );
+
+  if (dateElement) {
+    dateElement.textContent = date;
+  }
+
+  if (travelerRows.length > 0) {
+    var travelerValue = travelerRows[0].querySelectorAll(
+      '.flex.items-center.justify-between span:last-child'
+    )[1];
+
+    if (travelerValue) {
+      travelerValue.textContent = guests + ' guests';
+    }
+  }
+
+  document.querySelectorAll('#checkout-layout aside').forEach(function (aside) {
+    aside.querySelectorAll('span').forEach(function (span) {
+      if (span.textContent.trim() === '$480 × 2 guests') {
+        span.textContent = '$' + pricePerGuest + ' × ' + guests + ' guests';
+      }
+
+      if (span.textContent.trim() === '$960') {
+        span.textContent = '$' + total;
+      }
+
+      if (span.textContent.trim() === 'Total (USD)') {
+        var totalElement = span.parentElement.querySelector('span:last-child');
+        if (totalElement) {
+          totalElement.textContent = '$' + total;
+        }
+      }
+    });
+  });
+
+  var submitLabel = document.querySelector('#checkout-submit-btn span');
+  var radios = document.querySelectorAll('input[name="payment_method"]');
+  var cardFields = document.getElementById('card-fields');
+  var arrivalNote = document.getElementById('arrival-note');
+  var form = document.getElementById('checkout-form');
+  var layout = document.getElementById('checkout-layout');
+  var confirmation = document.getElementById('confirmation-panel');
+
+  function updatePayment() {
+    var arrival = document.querySelector(
+      'input[name="payment_method"]:checked'
+    ).value === 'arrival';
+
+    cardFields.classList.toggle('hidden', arrival);
+    arrivalNote.classList.toggle('hidden', !arrival);
+
+    submitLabel.textContent = arrival
+      ? 'Confirm reservation ($' + total + ' on arrival)'
+      : 'Confirm & pay $' + total;
+  }
+
+  radios.forEach(function (radio) {
+    radio.addEventListener('change', updatePayment);
+  });
+
+  updatePayment();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    layout.classList.add('hidden');
+    confirmation.classList.remove('hidden');
+  });
+})();
+</script>
 
 
 </body></html>

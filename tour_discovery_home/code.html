@@ -656,11 +656,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         modal.classList.add('hidden');
       });
 
-      reserveForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        reserveForm.classList.add('hidden');
-        reserveSuccess.classList.remove('hidden');
-      });
+      reserveform.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    window.location.href = '../booking_checkout/code.html';
+});
     })();
   </script>
 
