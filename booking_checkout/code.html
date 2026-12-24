@@ -152,12 +152,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Contextual Task-Flow Header -->
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
-        <a href="../tour-details/TourDetails.html" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline">
+        <a href="../tour_details/code.html" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to tour details</span>
         </a>
 
-        <a href="../tour-discovery-home/TourDiscoveryHome.html" class="flex items-center gap-gutter-sm text-light-primary">
+        <a href="../tour_discovery_home/code.html" class="flex items-center gap-gutter-sm text-light-primary">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
           <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Safar Egypt</span>
         </a>
@@ -343,7 +343,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">EGY-8492</span>
         </div>
         <div class="pt-gutter-sm">
-          <a href="../tour-discovery-home/TourDiscoveryHome.html" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <a href="../tour_discovery_home/code.html" class="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Browse more tours</span>
           </a>
         </div>
@@ -353,87 +353,123 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
+  <script src="../shared/api.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const guests = Math.max(1, parseInt(params.get('guests'), 10) || 1);
+  // For testing a declined payment: add &mock=fail to the URL
+  const result = params.get('mock') === 'fail' ? 'failure' : 'success';
 
-  var date = params.get('date') || 'Dec 10, 2026';
-  var guests = Math.max(1, Number(params.get('guests')) || 2);
-  var pricePerGuest = 480;
-  var total = guests * pricePerGuest;
+  const $ = (sel) => document.querySelector(sel);
+  const hide = (el) => el && el.classList.add('hidden');
+  const form = $('#checkout-form');
+  const button = $('#checkout-submit-btn');
+  const label = button.querySelector('span');
+  const inputs = form.querySelector('section').querySelectorAll('input');
+  const [header, details, prices, totalRow, note] = $('#checkout-layout aside').children;
 
-  var dateElement = document.querySelector(
-    '#checkout-layout aside .border-b span:last-child'
-  );
+  // Pickup, notes, card data and pay-on-arrival are not supported by the API
+  const sections = form.querySelectorAll('section');
+  sections[1].querySelectorAll('input').forEach((i) => { i.required = false; });
+  hide(sections[1]);
+  hide($('[role="radiogroup"]'));
+  hide($('#card-fields'));
+  const info = $('#arrival-note');
+  info.classList.remove('hidden');
+  info.querySelector('p').textContent = 'Test payment only. No card needed and no money is charged.';
+  hide(details.firstElementChild);
+  hide(note);
 
-  var travelerRows = document.querySelectorAll(
-    '#checkout-layout aside .border-b'
-  );
+  const errorBox = document.createElement('p');
+  errorBox.setAttribute('role', 'alert');
+  errorBox.className = 'text-light-error';
+  button.before(errorBox);
 
-  if (dateElement) {
-    dateElement.textContent = date;
+  button.disabled = true;
+  document.querySelectorAll('a[href="../tour_details/code.html"]').forEach((a) => {
+    a.href += `?id=${encodeURIComponent(id)}&guests=${guests}`;
+  });
+
+  let tour;
+  try {
+    if (!id) throw new Error('No tour selected. Go back and choose a tour.');
+    tour = await SafarApi.getTour(id);
+  } catch (error) {
+    errorBox.textContent = error.message;
+    hide(header);
+    hide(details);
+    hide(prices);
+    hide(totalRow);
+    return;
   }
 
-  if (travelerRows.length > 0) {
-    var travelerValue = travelerRows[0].querySelectorAll(
-      '.flex.items-center.justify-between span:last-child'
-    )[1];
+  const money = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: tour.currency_code }).format(n);
+  const total = money(Number(tour.price_per_person) * guests);
 
-    if (travelerValue) {
-      travelerValue.textContent = guests + ' guests';
+  if (tour.id !== 1) hide(header.querySelector('img'));
+  const [route, duration] = header.querySelectorAll('span');
+  route.textContent = `${tour.start_location} to ${tour.end_location}`;
+  header.querySelector('h2').textContent = tour.name;
+  duration.textContent = `${tour.duration_days} days / ${tour.duration_nights} nights`;
+  details.lastElementChild.querySelector('span:last-child').textContent = guests;
+  const [label1, amount] = prices.firstElementChild.querySelectorAll('span');
+  label1.textContent = `${money(Number(tour.price_per_person))} × ${guests}`;
+  amount.textContent = total;
+  totalRow.querySelector('span:last-child').textContent = total;
+
+  const idleText = `Confirm & pay ${total}`;
+  label.textContent = idleText;
+  button.disabled = false;
+
+  let bookingId = null; // kept so a retry never creates a second booking
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    label.textContent = 'Processing...';
+    errorBox.textContent = '';
+    try {
+      if (!bookingId) {
+        const created = await SafarApi.createBooking({
+          tour_id: tour.id,
+          full_name: `${inputs[0].value.trim()} ${inputs[1].value.trim()}`,
+          email: inputs[2].value,
+          phone: inputs[3].value,
+          number_of_people: guests,
+        });
+        bookingId = created.id;
+      }
+
+      try {
+        await SafarApi.pay(bookingId, result);
+      } catch (error) {
+        // "already confirmed" means an earlier attempt succeeded
+        if (error.message !== 'Booking already confirmed') throw error;
+      }
+
+      // The database is the source of truth
+      const booking = await SafarApi.getBooking(bookingId);
+      if (booking.status !== 'confirmed') {
+        bookingId = null;
+        throw new Error('Payment failed. The booking was cancelled.');
+      }
+
+      const panel = $('#confirmation-panel');
+      panel.querySelector('h2').textContent = `Your booking is confirmed: ${booking.tour_name}`;
+      panel.querySelector('p').textContent =
+        `${booking.number_of_people} guest(s), total ${money(Number(booking.total_price))}.`;
+      panel.querySelector('h2').parentElement.nextElementSibling.nextElementSibling
+        .querySelector('span:last-child').textContent = booking.id;
+      hide($('#checkout-layout'));
+      panel.classList.remove('hidden');
+    } catch (error) {
+      if (['Booking expired', 'Booking is cancelled'].includes(error.message)) bookingId = null;
+      errorBox.textContent = error.message;
+      label.textContent = idleText;
+      button.disabled = false;
     }
-  }
-
-  document.querySelectorAll('#checkout-layout aside').forEach(function (aside) {
-    aside.querySelectorAll('span').forEach(function (span) {
-      if (span.textContent.trim() === '$480 × 2 guests') {
-        span.textContent = '$' + pricePerGuest + ' × ' + guests + ' guests';
-      }
-
-      if (span.textContent.trim() === '$960') {
-        span.textContent = '$' + total;
-      }
-
-      if (span.textContent.trim() === 'Total (USD)') {
-        var totalElement = span.parentElement.querySelector('span:last-child');
-        if (totalElement) {
-          totalElement.textContent = '$' + total;
-        }
-      }
-    });
-  });
-
-  var submitLabel = document.querySelector('#checkout-submit-btn span');
-  var radios = document.querySelectorAll('input[name="payment_method"]');
-  var cardFields = document.getElementById('card-fields');
-  var arrivalNote = document.getElementById('arrival-note');
-  var form = document.getElementById('checkout-form');
-  var layout = document.getElementById('checkout-layout');
-  var confirmation = document.getElementById('confirmation-panel');
-
-  function updatePayment() {
-    var arrival = document.querySelector(
-      'input[name="payment_method"]:checked'
-    ).value === 'arrival';
-
-    cardFields.classList.toggle('hidden', arrival);
-    arrivalNote.classList.toggle('hidden', !arrival);
-
-    submitLabel.textContent = arrival
-      ? 'Confirm reservation ($' + total + ' on arrival)'
-      : 'Confirm & pay $' + total;
-  }
-
-  radios.forEach(function (radio) {
-    radio.addEventListener('change', updatePayment);
-  });
-
-  updatePayment();
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    layout.classList.add('hidden');
-    confirmation.classList.remove('hidden');
   });
 })();
 </script>

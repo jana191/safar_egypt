@@ -152,15 +152,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Top Navigation (matches Tour Discovery Home verbatim) -->
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
-        <a href="../tour-discovery-home/TourDiscoveryHome.html" class="flex items-center gap-gutter-sm text-light-primary">
+        <a href="../tour_discovery_home/code.html" class="flex items-center gap-gutter-sm text-light-primary">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
           <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Safar Egypt</span>
         </a>
 
         <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
-          <a href="../tour-discovery-home/TourDiscoveryHome.html#tours" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Tours</a>
-          <a href="../tour-discovery-home/TourDiscoveryHome.html#destinations" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Destinations</a>
-          <a href="../tour-discovery-home/TourDiscoveryHome.html#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How it works</a>
+          <a href="../tour_discovery_home/code.html#tours" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Tours</a>
+          <a href="../tour_discovery_home/code.html#destinations" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Destinations</a>
+          <a href="../tour_discovery_home/code.html#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How it works</a>
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
@@ -175,7 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Back Link & Title Header -->
       <div class="flex flex-col gap-gutter-sm mb-gutter-lg">
-        <a href="../tour-discovery-home/TourDiscoveryHome.html" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline w-fit">
+        <a href="../tour_discovery_home/code.html" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline w-fit">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to all tours</span>
         </a>
@@ -397,47 +397,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script>
-    (function () {
-      var guestsSelect = document.getElementById('booking-guests');
-      var totalLabel = document.getElementById('total-label');
-      var totalPrice = document.getElementById('total-price');
-      var form = document.getElementById('detail-booking-form');
-      var confirmed = document.getElementById('booking-confirmed');
-      var unitPrice = 480;
+  <script src="../shared/api.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') || '1';
+  const $ = (sel) => document.querySelector(sel);
+  const hide = (el) => el && el.classList.add('hidden');
+  const headings = [...document.querySelectorAll('main h2')];
+  const heading = (text) => headings.find((h) => h.textContent.includes(text));
 
-      function updateTotal() {
-        var guests = parseInt(guestsSelect.value, 10) || 2;
-        totalLabel.textContent = '$' + unitPrice + ' × ' + guests + (guests === 1 ? ' guest' : ' guests');
-        totalPrice.textContent = '$' + (unitPrice * guests);
-      }
+  const form = $('#detail-booking-form');
+  const select = $('#booking-guests');
+  const button = form.querySelector('button[type="submit"]');
+  const title = $('main h1');
 
-      guestsSelect.addEventListener('change', updateTotal);
+  // The API has no date or contact step here: contact data is entered at checkout
+  form.querySelectorAll('input').forEach((input) => {
+    input.required = false;
+    hide(input.closest('label'));
+  });
+  button.disabled = true;
 
-      form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  let tour;
+  try {
+    tour = await SafarApi.getTour(id);
+  } catch (error) {
+    title.textContent = error.message;
+    hide(form);
+    return;
+  }
 
-    var inputs = form.querySelectorAll('input[type="text"]');
+  const price = Number(tour.price_per_person);
+  const money = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: tour.currency_code }).format(n);
 
-    var booking = {
-        departureDate: document.getElementById('booking-date').value,
-        guests: parseInt(guestsSelect.value, 10),
-        fullName: inputs[0].value,
-        contact: inputs[1].value,
-        pricePerPerson: unitPrice,
-        totalPrice: unitPrice * parseInt(guestsSelect.value, 10),
-        currency: 'USD'
-    };
+  title.textContent = tour.name;
+  title.previousElementSibling.textContent =
+    `${tour.start_location} to ${tour.end_location} • ${tour.duration_days} days / ${tour.duration_nights} nights`;
+  $('#reserve-card span').textContent = money(price);
 
-    sessionStorage.setItem(
-        'safarBooking',
-        JSON.stringify(booking)
-    );
+  const overview = heading('About this');
+  overview.parentElement.querySelector('p').textContent = tour.description || '';
 
-    window.location.href = '../booking_checkout/code.html';
-});
-    })();
-  </script>
+  const list = heading('itinerary').nextElementSibling;
+  const template = list.firstElementChild.cloneNode(true);
+  list.replaceChildren(...tour.itinerary.map((day) => {
+    const item = template.cloneNode(true);
+    item.querySelector('span').textContent = `Day ${day.day_number} • ${day.location}`;
+    item.querySelector('h3').textContent = day.title;
+    item.querySelector('p').textContent = day.description || '';
+    return item;
+  }));
+  if (!tour.itinerary.length) hide(list.parentElement);
+
+  // Photos, rating and inclusions in the HTML belong to the Dahabiya only
+  if (tour.id !== 1) {
+    hide(title.parentElement.nextElementSibling);
+    hide($('section[aria-label="Tour photos"]'));
+    hide(overview.parentElement.previousElementSibling);
+    hide(heading('included').closest('section'));
+  }
+
+  if (tour.available_slots <= 0) {
+    hide(select.closest('label'));
+    button.textContent = 'Sold out';
+    return;
+  }
+
+  const max = Math.min(tour.available_slots, 10);
+  select.replaceChildren(...Array.from({ length: max }, (_, i) =>
+    new Option(`${i + 1} ${i ? 'guests' : 'guest'}`, i + 1)));
+  select.value = Math.min(Math.max(1, parseInt(params.get('guests'), 10) || 2), max);
+
+  function updateTotal() {
+    const guests = Number(select.value);
+    $('#total-label').textContent = `${money(price)} × ${guests}`;
+    $('#total-price').textContent = money(price * guests);
+  }
+  select.addEventListener('change', updateTotal);
+  updateTotal();
+  button.disabled = false;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    location.href = `../booking_checkout/code.html?id=${tour.id}&guests=${select.value}`;
+  });
+})();
+</script>
 
 
 </body></html>

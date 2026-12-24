@@ -261,39 +261,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- Tour Grid -->
-        <div id="tours-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-
-          <!-- Tour 1 -->
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="day-trip" data-location="cairo giza saqqara pyramids" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPFpm_618c0-r-inItlzGd5WxppkFbL2FTC6IOXAHFDD7i-DOHgmmN-Og6Iq5X-zP7LSO5g-uqpyQYQAfd-v-DxAGjwyPYNMi78RRHukFAJaexzmDq_6GBZzajjdfZupjrGOnhp_mMAsd29fZBybOmAjAES-AG_m_JADy3Ohyx7jHQWBGUiI0uUOvXY94CnPwnJWbTwiGYSfQ2gokaT2R03Qr09q8OP6QB5fAZWpUIUsJ7LjkwWnyS689IFe4" alt="Great Pyramids of Giza in warm morning light" class="w-full h-52 object-cover">
-            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-sm">
-                <header class="flex items-start justify-between gap-gutter-sm">
-                  <div>
-                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Giza &amp; Saqqara • 5 hours</span>
-                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Giza &amp; Saqqara Sunrise</h3>
-                  </div>
-                  <div class="flex items-center gap-gutter-xs shrink-0">
-                    <span class="material-symbols-outlined text-body-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.9</span>
-                  </div>
-                </header>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Private hotel pickup at 7:00 AM with a licensed Egyptologist before midday tour buses arrive.</p>
-              </div>
-              <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
-                <div>
-                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">$65</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"> / person</span>
-                </div>
-                <button type="button" data-tour-title="Giza &amp; Saqqara Sunrise" data-tour-price="65" class="reserve-btn inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg">Reserve spot</span>
-                </button>
-              </footer>
-            </div>
-          </article>
+        
 
           <!-- Tour 2 -->
+
+          <div id="tours-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="nile-cruise" data-location="aswan luxor nile dahabiya edfu kom ombo" class="tour-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrCttvhp6P5kJ7Ht3U5vFJWHSnn9w_dGHMEM9U7p9jBfNVWCDcfovggpXol-71c1jgi_rSFspmpPzfben5z090CYtRXx9z5YxDkCjXdEublietkjeYTjlIF6Y23HbyrYTeYPpnhJfSxQxN4ux45AHQ3uifYDROc2C1xRkr3c3pR74UFwc9Jlj2L7v21uEXu4XPN8urq1A4Nffrg2DQWRjkXJ4-sVVtYjtoq5NnMBTxjpbczjMxLFcLA8eY-WW3w" alt="Traditional wooden Dahabiya sailboat moored on the Nile" class="w-full h-52 object-cover">
             <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
@@ -552,117 +524,382 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <script>
-    (function () {
-      var activeCategory = 'all';
-      var searchQuery = '';
+  
+<script src="../shared/api.js"></script>
+<script>
+(function () {
+  const grid = document.getElementById('tours-grid');
+  const chips = document.querySelectorAll('.filter-chip');
+  const searchInput = document.getElementById('search-destination');
+  const guestsSelect = document.getElementById('search-guests');
+  const summary = document.getElementById('results-summary');
+  const emptyState = document.getElementById('empty-state');
 
-      var chips = document.querySelectorAll('.filter-chip');
-      var cards = document.querySelectorAll('.tour-card');
-      var summary = document.getElementById('results-summary');
-      var emptyState = document.getElementById('empty-state');
-      var searchInput = document.getElementById('search-destination');
-      var guestsSelect = document.getElementById('search-guests');
+  const modal = document.getElementById('reserve-modal');
+  const modalTitle = document.getElementById('modal-tour-title');
+  const modalTotal = document.getElementById('modal-total');
+  const reserveForm = document.getElementById('quick-reserve-form');
+  const reserveSuccess = document.getElementById('reserve-success');
 
-      function applyFilters() {
-        var visibleCount = 0;
-        var q = searchQuery.trim().toLowerCase();
+  let tours = [];
+  let activeCategory = 'all';
+  let searchQuery = '';
+  let selectedTour = null;
 
-        cards.forEach(function (card) {
-          var cat = card.getAttribute('data-category');
-          var loc = (card.getAttribute('data-location') || '').toLowerCase();
-          var title = card.querySelector('h3').textContent.toLowerCase();
+  if (!grid) {
+    console.error('Tours grid was not found.');
+    return;
+  }
 
-          var matchesCat = activeCategory === 'all' || cat === activeCategory;
-          var matchesSearch = !q || loc.indexOf(q) !== -1 || title.indexOf(q) !== -1;
+  // Keep the existing card design as a template.
+  const template = grid.querySelector('.tour-card');
 
-          if (matchesCat && matchesSearch) {
-            card.classList.remove('hidden');
-            visibleCount++;
-          } else {
-            card.classList.add('hidden');
-          }
-        });
+  if (!template) {
+    console.error('Tour card template was not found.');
+    return;
+  }
 
-        summary.textContent = 'Showing ' + visibleCount + (visibleCount === 1 ? ' verified tour' : ' verified tours') + ' across Egypt';
-        if (visibleCount === 0) {
-          emptyState.classList.remove('hidden');
-        } else {
-          emptyState.classList.add('hidden');
-        }
+  function formatPrice(price, currency) {
+    const amount = Number(price);
+
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: currency || 'USD',
+        maximumFractionDigits: 2
+      }).format(amount);
+    } catch {
+      return amount.toFixed(2) + ' ' + (currency || 'USD');
+    }
+  }
+
+  function getTourText(tour) {
+    return [
+      tour.name,
+      tour.description,
+      tour.start_location,
+      tour.end_location
+    ].join(' ').toLowerCase();
+  }
+
+  function matchesCategory(tour) {
+    if (activeCategory === 'all') return true;
+
+    const text = getTourText(tour);
+
+    if (activeCategory === 'nile-cruise') {
+      return /nile|dahabiya|cruise|luxor|aswan/.test(text);
+    }
+
+    if (activeCategory === 'desert-safari') {
+      return /desert|safari|oasis|siwa|bahariya/.test(text);
+    }
+
+    if (activeCategory === 'day-trip') {
+      return /day trip|hours|karnak|giza|saqqara/.test(text);
+    }
+
+    if (activeCategory === 'multi-day') {
+      return Number(tour.duration_days) > 1;
+    }
+
+    return true;
+  }
+
+  function createCard(tour) {
+    const card = template.cloneNode(true);
+
+    card.dataset.tourId = tour.id;
+    card.dataset.location = [
+      tour.start_location,
+      tour.end_location,
+      tour.name,
+      tour.description
+    ].join(' ').toLowerCase();
+
+    card.dataset.category = 'api-tour';
+
+    const title = card.querySelector('h3');
+    const subtitle = card.querySelector('header span');
+    const description = card.querySelector('p');
+    const priceElement = card.querySelector('footer span');
+    const reserveButton = card.querySelector('.reserve-btn');
+
+    if (title) {
+      title.textContent = tour.name || 'Tour';
+    }
+
+    if (subtitle) {
+      const days = tour.duration_days || '';
+      const nights = tour.duration_nights;
+
+      subtitle.textContent =
+        (tour.start_location || '') +
+        ' to ' +
+        (tour.end_location || '') +
+        (days ? ' • ' + days + ' days' : '') +
+        (nights !== undefined ? ' / ' + nights + ' nights' : '');
+    }
+
+    if (description) {
+      description.textContent = tour.description || 'Discover this tour in Egypt.';
+    }
+
+    if (priceElement) {
+      priceElement.textContent = formatPrice(
+        tour.price_per_person,
+        tour.currency_code
+      );
+    }
+
+    // The API does not provide ratings, so hide the sample rating.
+    const ratingContainer = title
+      ? title.parentElement.nextElementSibling
+      : null;
+
+    if (ratingContainer) {
+      ratingContainer.classList.add('hidden');
+    }
+
+    // The API does not provide images, so hide the sample image
+    // instead of showing an unrelated tour photo.
+    const imageElement = card.querySelector('img');
+
+    if (imageElement) {
+      imageElement.classList.add('hidden');
+    }
+
+    if (reserveButton) {
+      reserveButton.dataset.tourId = tour.id;
+      reserveButton.dataset.tourTitle = tour.name || 'Tour';
+      reserveButton.dataset.tourPrice = tour.price_per_person;
+      reserveButton.dataset.tourCurrency = tour.currency_code || 'USD';
+      reserveButton.dataset.availableSlots = tour.available_slots;
+
+      if (Number(tour.available_slots) <= 0) {
+        reserveButton.disabled = true;
+        reserveButton.textContent = 'Sold out';
+        reserveButton.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        reserveButton.disabled = false;
+        reserveButton.innerHTML = '<span data-design-text-token="label-lg">Reserve spot</span>';
+      }
+    }
+
+    return card;
+  }
+
+  function applyFilters() {
+    const query = searchQuery.trim().toLowerCase();
+    let visibleCount = 0;
+
+    grid.querySelectorAll('.tour-card').forEach(function (card) {
+      const tour = tours.find(function (item) {
+        return String(item.id) === card.dataset.tourId;
+      });
+
+      if (!tour) return;
+
+      const matchesSearch = !query || getTourText(tour).includes(query);
+      const visible = matchesCategory(tour) && matchesSearch;
+
+      card.classList.toggle('hidden', !visible);
+
+      if (visible) visibleCount++;
+    });
+
+    if (summary) {
+      summary.textContent =
+        'Showing ' + visibleCount +
+        (visibleCount === 1 ? ' tour' : ' tours') +
+        ' across Egypt';
+    }
+
+    if (emptyState) {
+      emptyState.classList.toggle('hidden', visibleCount !== 0);
+    }
+  }
+
+  function renderTours(data) {
+    tours = data;
+
+    grid.querySelectorAll('.tour-card').forEach(function (card) {
+      card.remove();
+    });
+
+    tours.forEach(function (tour) {
+      grid.appendChild(createCard(tour));
+    });
+
+    applyFilters();
+  }
+
+  // Load tours from the backend.
+  async function loadTours() {
+    if (summary) {
+      summary.textContent = 'Loading tours...';
+    }
+
+    try {
+      const data = await SafarApi.getTours();
+
+      if (!Array.isArray(data)) {
+        throw new Error('Invalid tours data.');
       }
 
-      chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          activeCategory = chip.getAttribute('data-filter');
-          chips.forEach(function (c) {
-            var isSelected = c === chip;
-            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-            if (isSelected) {
-              c.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
-              c.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
-            } else {
-              c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
-              c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
-            }
-          });
-          applyFilters();
-        });
+      renderTours(data);
+
+    } catch (error) {
+      console.error('Could not load tours:', error);
+
+      if (summary) {
+        summary.textContent =
+          'Could not load tours. Please check the backend connection.';
+      }
+
+      if (emptyState) {
+        emptyState.classList.add('hidden');
+      }
+    }
+  }
+
+  // Category filters.
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeCategory = chip.getAttribute('data-filter');
+
+      chips.forEach(function (item) {
+        const selected = item === chip;
+
+        item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+
+        if (selected) {
+          item.classList.remove(
+            'bg-light-surface-container-lowest',
+            'text-light-on-surface',
+            'border-light-outline-variant'
+          );
+
+          item.classList.add(
+            'bg-light-primary',
+            'text-light-on-primary',
+            'border-light-primary'
+          );
+        } else {
+          item.classList.remove(
+            'bg-light-primary',
+            'text-light-on-primary',
+            'border-light-primary'
+          );
+
+          item.classList.add(
+            'bg-light-surface-container-lowest',
+            'text-light-on-surface',
+            'border-light-outline-variant'
+          );
+        }
       });
 
-      document.getElementById('tour-search-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        searchQuery = searchInput.value;
-        applyFilters();
-        document.getElementById('tours').scrollIntoView({ behavior: 'smooth' });
-      });
+      applyFilters();
+    });
+  });
 
-      document.getElementById('reset-filters-btn').addEventListener('click', function () {
-        searchQuery = '';
+  // Search.
+  const searchForm = document.getElementById('tour-search-form');
+
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      searchQuery = searchInput ? searchInput.value : '';
+      applyFilters();
+
+      document.getElementById('tours').scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  // Reset filters.
+  const resetButton = document.getElementById('reset-filters-btn');
+
+  if (resetButton) {
+    resetButton.addEventListener('click', function () {
+      searchQuery = '';
+
+      if (searchInput) {
         searchInput.value = '';
-        chips[0].click();
+      }
+
+      const allChip = document.querySelector('.filter-chip[data-filter="all"]');
+
+      if (allChip) {
+        allChip.click();
+      }
+    });
+  }
+
+  // Region buttons.
+  document.querySelectorAll('.region-btn').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const region = button.getAttribute('data-region');
+
+      searchQuery = region === 'all' ? '' : region;
+
+      if (searchInput) {
+        searchInput.value = searchQuery;
+      }
+
+      const allChip = document.querySelector('.filter-chip[data-filter="all"]');
+
+      if (allChip) {
+        allChip.click();
+      }
+
+      document.getElementById('tours').scrollIntoView({
+        behavior: 'smooth'
       });
+    });
+  });
 
-      document.querySelectorAll('.region-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var region = btn.getAttribute('data-region');
-          searchQuery = region === 'all' ? '' : region;
-          searchInput.value = searchQuery;
-          chips[0].click();
-          document.getElementById('tours').scrollIntoView({ behavior: 'smooth' });
-        });
-      });
+  // Reserve button (event delegation for dynamically created cards).
+  grid.addEventListener('click', function (event) {
+    const button = event.target.closest('.reserve-btn');
 
-      var modal = document.getElementById('reserve-modal');
-      var modalTitle = document.getElementById('modal-tour-title');
-      var modalTotal = document.getElementById('modal-total');
-      var reserveForm = document.getElementById('quick-reserve-form');
-      var reserveSuccess = document.getElementById('reserve-success');
+    if (!button || button.disabled) return;
 
-      document.querySelectorAll('.reserve-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var title = btn.getAttribute('data-tour-title');
-          var price = parseInt(btn.getAttribute('data-tour-price'), 10) || 0;
-          var guests = parseInt(guestsSelect.value, 10) || 2;
-          modalTitle.textContent = title;
-          modalTotal.textContent = '$' + (price * guests) + ' (' + guests + (guests === 1 ? ' guest)' : ' guests)');
-          reserveForm.classList.remove('hidden');
-          reserveSuccess.classList.add('hidden');
-          modal.classList.remove('hidden');
-        });
-      });
+    selectedTour = tours.find(function (tour) {
+      return String(tour.id) === button.dataset.tourId;
+    });
 
-      document.getElementById('close-modal-btn').addEventListener('click', function () {
-        modal.classList.add('hidden');
-      });
+    if (!selectedTour) return;
 
-      reserveform.addEventListener('submit', function (e) {
-    e.preventDefault();
+    const guests = parseInt(guestsSelect ? guestsSelect.value : '1', 10) || 1;
+    window.location.href =
+      '../tour_details/code.html?id=' + selectedTour.id + '&guests=' + guests;
+  });
 
-    window.location.href = '../booking_checkout/code.html';
-});
-    })();
-  </script>
+  // Close modal.
+  const closeButton = document.getElementById('close-modal-btn');
 
+  if (closeButton && modal) {
+    closeButton.addEventListener('click', function () {
+      modal.classList.add('hidden');
+    });
+  }
+
+  // Submit reservation form.
+  if (reserveForm) {
+    reserveForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      window.location.href = '../booking_checkout/code.html';
+    });
+  }
+
+  // Start loading.
+  loadTours();
+
+})();
+</script>
 
 </body></html>
